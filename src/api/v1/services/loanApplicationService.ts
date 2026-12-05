@@ -6,6 +6,8 @@ import {
     updateDocument,
     deleteDocument,
 } from "../repositories/firestoreRepository";
+import { ServiceError } from "../errors/errors";
+import { HTTP_STATUS } from "../../../constants/httpConstants";
 
 const COLLECTION: string = "loanApplications";
 
@@ -16,7 +18,11 @@ const toLoanApplication = (
     const data = doc.data();
 
     if (!data) {
-        throw new Error(`Loan application with ID ${doc.id} not found`);
+        throw new ServiceError(
+            "Loan application not found",
+            "LOAN_NOT_FOUND",
+            HTTP_STATUS.NOT_FOUND
+        );
     }
 
     return {
@@ -58,7 +64,11 @@ export const getLoanApplicationById = async (
     const doc = await getDocumentById(COLLECTION, id);
 
     if (!doc) {
-        throw new Error(`Loan application with ID ${id} not found`);
+        throw new ServiceError(
+            "Loan application not found",
+            "LOAN_NOT_FOUND",
+            HTTP_STATUS.NOT_FOUND
+        );
     }
 
     return toLoanApplication(doc);
