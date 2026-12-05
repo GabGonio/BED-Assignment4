@@ -1,12 +1,22 @@
 import express, { Express } from "express";
-import morgan from "morgan";
+import {
+    accessLogger,
+    errorLogger,
+    consoleLogger,
+} from "./api/v1/middleware/logger";
 import loanApplicationRoutes from "./api/v1/routes/loanApplicationRoutes";
 import { errorHandler } from "./api/v1/middleware/errorHandler";
 
 const app: Express = express();
 
-// Middleware
-app.use(morgan("combined"));
+// Logging middleware
+app.use(accessLogger);
+app.use(errorLogger);
+
+if (process.env.NODE_ENV !== "production") {
+    app.use(consoleLogger);
+}
+
 app.use(express.json());
 
 // Basic route
