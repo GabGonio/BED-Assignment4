@@ -6,6 +6,7 @@ import {
 } from "./api/v1/middleware/logger";
 import loanApplicationRoutes from "./api/v1/routes/loanApplicationRoutes";
 import { errorHandler } from "./api/v1/middleware/errorHandler";
+import userRoutes from "./api/v1/routes/userRoutes";
 
 const app: Express = express();
 
@@ -36,6 +37,9 @@ app.get("/api/v1/health", (req, res) => {
 
 // Loan application routes
 app.use("/api/v1/loans", loanApplicationRoutes);
+
+// Firebase user management routes
+app.use("/api/v1/users", userRoutes);
 
 // Global error handler
 app.use(errorHandler);
