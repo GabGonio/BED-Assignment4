@@ -8,7 +8,7 @@ export const errorHandler: ErrorRequestHandler = (
     err: unknown,
     req,
     res,
-    next
+    _next
 ): void => {
     if (err instanceof AppError) {
         res.status(err.statusCode).json(

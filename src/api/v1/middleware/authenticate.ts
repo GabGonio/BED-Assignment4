@@ -33,7 +33,7 @@ const authenticate = async (
         res.locals.role = decodedToken.role;
 
         next();
-    } catch (error: unknown) {
+    } catch {
         next(
             new AuthenticationError(
                 "Unauthorized: Invalid token",
