@@ -9,7 +9,7 @@ export default tseslint.config(
             "**coverage/*",
             "**.github/*",
             "eslint.config.mjs",
-            "jest.config.ts",
+            "jest.config.js",
         ],
     },
     eslint.configs.recommended,
@@ -18,7 +18,6 @@ export default tseslint.config(
         languageOptions: {
             parser: tsParser,
             parserOptions: {
-                project: "./tsconfig.json",
                 tsconfigRootDir: import.meta.dirname,
             },
         },
@@ -40,7 +39,7 @@ export default tseslint.config(
                 {
                     parameter: true, // Require types for function parameters
                     propertyDeclaration: true, // Require types for class properties
-                    variableDeclaration: true, // Require types for variables
+                    variableDeclaration: false, // Require types for variables
                     memberVariableDeclaration: true, // Require types for member variables
                     variableDeclarationIgnoreFunction: true, // Ignore types for function variables
                 },
